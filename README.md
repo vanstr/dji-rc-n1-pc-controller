@@ -24,7 +24,7 @@ calibration or firmware commands. Use it at your own risk.
 2. Switch the controller on. The drone can stay off.
 3. Build the program once: `.\build.cmd`
 4. Pick a mapping: `.\dji-rc.exe preset keyboard`
-5. Open the remap window with `dji-rc-ui.cmd`, press **Start driver**, and play.
+5. Open the remap window with `dji-rc-ui.exe` (or `dji-rc-ui.cmd`), press **Start driver**, and play.
    Or run `.\dji-rc.exe` in a terminal and stop it with Ctrl+C.
 
 Keys and clicks go to whatever window has the focus, exactly as if you typed
@@ -32,9 +32,12 @@ them. The default keyboard mapping sends Esc from the pause button.
 
 ## The remap window
 
-`dji-rc ui` (or `dji-rc-ui.cmd`) shows the controller with a label beside
+`dji-rc-ui.exe` (or `dji-rc ui`) shows the controller with a label beside
 each control. Labels and parts light up as you use them, and each label shows
 what the control does.
+
+The UI executable opens without a console and accepts UI arguments directly,
+for example `dji-rc-ui.exe cine --port COM3`.
 
 - Click a part, its label, or a row on the right, then pick or type a target.
   A wrong target gets a warning mark with the reason.
@@ -130,7 +133,7 @@ the published interface but has not been run on a machine with ViGEmBus yet.
 ## Building and testing
 
 ```
-.\build.cmd          build dji-rc.exe
+.\build.cmd          build dji-rc.exe and dji-rc-ui.exe
 .\build.cmd test     build, then run the tests
 ```
 

@@ -11,6 +11,12 @@ namespace DjiRc
         [STAThread]     // the remap window needs it
         static int Main(string[] args)
         {
+#if RC_UI
+            var uiArgs = new string[args.Length + 1];
+            uiArgs[0] = "ui";
+            Array.Copy(args, 0, uiArgs, 1, args.Length);
+            args = uiArgs;
+#endif
             Options opt;
             try { opt = Options.Parse(args); }
             catch (UsageException e)
