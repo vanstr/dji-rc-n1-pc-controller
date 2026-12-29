@@ -1,0 +1,16 @@
+# Build output
+*.exe
+*.pdb
+
+# The mapping is personal and is created on first start
+dji-rc.ini
+dji-rc.ini.bak
+
+# Captures made with "dji-rc monitor --log"
+*.log
+capture-*.txt
+
+# Editors
+.vs/
+.idea/
+*.user

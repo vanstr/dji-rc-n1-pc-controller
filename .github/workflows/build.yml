@@ -1,0 +1,22 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Uses the C# compiler that ships with Windows; no SDK is installed.
+      - name: Build and run the built-in tests
+        shell: cmd
+        run: call .\build.cmd test
+
+      - name: Keep the program
+        uses: actions/upload-artifact@v4
+        with:
+          name: dji-rc
+          path: dji-rc.exe
