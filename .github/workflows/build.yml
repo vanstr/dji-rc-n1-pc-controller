@@ -8,15 +8,18 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Uses the C# compiler that ships with Windows; no SDK is installed.
       - name: Build and run the built-in tests
         shell: cmd
         run: call .\build.cmd test
 
-      - name: Keep the program
-        uses: actions/upload-artifact@v4
+      - name: Upload CLI and UI executables
+        uses: actions/upload-artifact@v5
         with:
           name: dji-rc
-          path: dji-rc.exe
+          if-no-files-found: error
+          path: |
+            dji-rc.exe
+            dji-rc-ui.exe
